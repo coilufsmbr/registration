@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>COIL · Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="prototype-ribbon" data-i18n="prototypeRibbon" aria-hidden="true">PROTOTYPE</div>
+  <main class="page">
+    <header class="banner" aria-label="COIL Brasil Chile">
+      <img src="coil-banner.png" alt="COIL · UFSM, INACAP, UST · Brasil Chile">
+    </header>
+    <section class="intro">
+      <div class="lang-switch" aria-label="Choose interface language">
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <span class="eyebrow" data-i18n="eyebrow">COIL COLLABORATION NETWORK</span>
+      <h1 data-i18n="title">Find your next international collaboration</h1>
+      <p class="lede" data-i18n="intro">Share a few details about your teaching and academic interests. Your profile will help other registered educators discover collaboration opportunities.</p>
+      <aside class="prototype-notice" role="note" aria-label="Prototype notice">
+        <span class="prototype-notice-icon" aria-hidden="true">ⓘ</span>
+        <div>
+          <strong data-i18n="prototypeTitle">Draft for review · not a live registration form</strong>
+          <p data-i18n="prototypeText">Explore the fields and language options and share your feedback. Registration is not available yet; nothing entered here is saved or sent.</p>
+        </div>
+      </aside>
+    </section>
+
+    <form id="registrationForm" class="registration" novalidate>
+      <section class="panel">
+        <div class="panel-heading"><span class="number">1</span><div><h2 data-i18n="identityTitle">About you</h2><p data-i18n="identityHelp">How collaborators can recognize and contact you.</p></div></div>
+        <div class="fields two">
+          <label><span data-i18n="fullName">Full name *</span><input name="fullName" autocomplete="name" maxlength="160" required></label>
+          <label><span data-i18n="email">Institutional email *</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label><span data-i18n="institution">Institution *</span><input name="institution" maxlength="180" required></label>
+          <label><span data-i18n="department">Unit / department</span><input name="department" maxlength="200"></label>
+          <label><span data-i18n="country">Country *</span><select name="country" id="country" required><option value="" data-i18n="choose">Select…</option></select></label>
+                    <label><span data-i18n="whatsapp">WhatsApp (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40" placeholder="+55 …"></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><span class="number">2</span><div><h2 data-i18n="academicTitle">Academic areas</h2><p data-i18n="academicHelp">Choose broad fields and specific subjects from the UFSM COIL classification.</p></div></div>
+        <fieldset class="plain-fieldset"><legend data-i18n="areasLegend">General academic areas * <small data-i18n="multi">(choose all that apply)</small></legend><div class="area-grid" id="areaOptions"></div></fieldset>
+        <div class="subject-picker"><label for="subjectSearch" data-i18n="subjectsLegend">Subjects / academic interests</label><p class="hint" data-i18n="subjectsHelp">Optional: select suggested subjects or add your own keywords below.</p><input id="subjectSearch" type="search" data-i18n-placeholder="subjectSearch" placeholder="Search subjects…"><div id="subjectOptions" class="subject-options"></div><div id="selectedSubjects" class="selected-chips" aria-live="polite"></div></div>
+        <label class="block-label"><span data-i18n="ownSubjects">Additional subjects / keywords</span><textarea name="additionalSubjects" rows="2" maxlength="1000" data-i18n-placeholder="ownSubjectsPlaceholder" placeholder="e.g. Computational thinking; Sustainable agriculture"></textarea></label>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><span class="number">3</span><div><h2 data-i18n="teachingTitle">Teaching and collaboration</h2><p data-i18n="teachingHelp">Help others understand the teaching contexts you work in.</p></div></div>
+        <fieldset class="plain-fieldset"><legend data-i18n="levelTitle">Education levels * <small data-i18n="multi">(choose all that apply)</small></legend><div class="check-row"><label class="choice"><input type="checkbox" name="educationLevels" value="technical_vocational"><span data-i18n="technical">Technical / vocational</span></label><label class="choice"><input type="checkbox" name="educationLevels" value="undergraduate"><span data-i18n="undergraduate">Undergraduate</span></label><label class="choice"><input type="checkbox" name="educationLevels" value="postgraduate"><span data-i18n="postgraduate">Postgraduate</span></label></div><p class="hint" data-i18n="levelHelp">Choose the levels at which you teach. Technical education is distinct from tertiary technology degrees, which count as undergraduate.</p></fieldset>
+        <label class="block-label"><span data-i18n="topics">Courses or teaching topics (optional)</span><textarea name="teachingTopics" rows="2" maxlength="1200" data-i18n-placeholder="topicsPlaceholder" placeholder="Topics you might connect through COIL"></textarea></label>
+        <label class="block-label"><span data-i18n="interests">Collaboration interests (optional)</span><textarea name="collaborationInterests" rows="2" maxlength="1200" data-i18n-placeholder="interestsPlaceholder" placeholder="Ideas, projects or kinds of collaboration"></textarea></label>
+      </section>
+
+      <section class="panel consent-panel">
+        <div class="panel-heading"><span class="number">4</span><div><h2 data-i18n="consentTitle">Sharing your profile</h2><p data-i18n="consentHelp">Please review how your registration information will be used.</p></div></div>
+        <p class="consent-text" data-i18n="consentDescription">Your name, institution, country, academic areas and teaching interests may be shown to other registered participants to support COIL collaboration. Your email will be available to them for professional contact. WhatsApp will be collected but not displayed in matching results. Public PDF publication is not authorized by this agreement.</p>
+        <label class="choice consent-choice"><input type="checkbox" name="consent" required><span data-i18n="consentCheck">I agree to share the specified information with other registered COIL participants. *</span></label>
+        <p class="hint" data-i18n="timestampNote">Registration date and consent time will be recorded automatically.</p>
+      </section>
+
+      <div id="formMessage" class="feedback" role="status" aria-live="polite" hidden></div>
+      <div class="submit-row"><button type="submit" id="submitButton" class="primary-btn" data-i18n="submit">Register for COIL →</button><span class="small-note" data-i18n="requiredNote">* Required fields</span></div>
+    </form>
+
+    <section id="successPanel" class="panel success-panel" hidden tabindex="-1">
+      <span class="success-icon" aria-hidden="true">✓</span>
+      <h2 data-i18n="successTitle">Registration received!</h2>
+      <p data-i18n="successText">Your details have been saved. Your registration can be used to access the matching area.</p>
+      <a id="matchingLink" class="primary-btn" href="#" hidden data-i18n="matchingLink">Explore partners ↗</a>
+      <p id="demoNote" class="hint" hidden data-i18n="demoNote">Demo mode: no data was sent to Google Sheets.</p>
+    </section>
+
+    <footer><span data-i18n="footer">COIL · Connecting educators across borders</span></footer>
+  </main>
+</body>
+</html>
